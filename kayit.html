@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <!-- SOL TARAF -->
+
+    <div class="login-brand">
+
+        <div class="login-logo">
+            <svg viewBox="0 0 64 64" width="65" height="65"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+
+            </svg>
+        </div>
+
+        <h1>Biraz Kendine<br>Dön</h1>
+
+        <p>Kendine ayırdığın bir zaman.</p>
+
+        <div class="brand-message">
+
+            <h2>Kendin için<br>yeni bir başlangıç.</h2>
+
+            <p>Bu alan senin, bu yolculuk senin.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SAĞ TARAF -->
+
+    <div class="login-form-area">
+
+        <div class="login-form">
+
+            <span class="form-label">ARAMIZA HOŞ GELDİN</span>
+
+            <h2>Hesabını oluştur</h2>
+
+            <p class="form-description">
+                Kendine ayıracağın özel alanı oluşturmaya başla.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="username">Kullanıcı adın</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Kullanıcı adını gir"
+                    required
+                >
+
+                <label for="registerEmail">E-posta adresi</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="E-posta adresin"
+                    required
+                >
+
+                <label for="registerPassword">Şifre</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Bir şifre oluştur"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="login-button">
+                    Kayıt Ol
+                </button>
+
+            </form>
+
+            <div class="register-text">
+                Zaten hesabın var mı?
+                <a href="giris.html">Giriş Yap</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="theme.js"></script>
+
+<script>
+const registerForm = document.getElementById("registerForm");
+
+registerForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    if (password.length < 6) {
+        alert("Şifren en az 6 karakter olmalı.");
+        return;
+    }
+
+    if (localStorage.getItem("userEmail") === email) {
+        alert("Bu e-posta adresiyle daha önce kayıt yapılmış.");
+        return;
+    }
+
+    localStorage.setItem("profileName", username);
+    localStorage.setItem("profileEmail", email);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+
+    alert("Kaydın başarıyla oluşturuldu. Şimdi giriş yapabilirsin.");
+
+    window.location.href = "giris.html";
+});
+</script>
+
+<script src="theme.js"></script>
+</body>
+</html>
+
+</body>
+</html>

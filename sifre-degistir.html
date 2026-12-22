@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifre Değiştir | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .password-page {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .password-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(53,72,59,0.04);
+        }
+
+        .password-card h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .password-card > p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .password-field {
+            margin-bottom: 22px;
+        }
+
+        .password-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .password-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #E3E8DF;
+            border-radius: 10px;
+            background: #FAFAF7;
+            padding-right: 12px;
+        }
+
+        .password-input input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 14px;
+            color: var(--dark);
+            font-family: inherit;
+        }
+
+        .password-input button {
+            background: transparent;
+            color: var(--sage);
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .password-input:focus-within {
+            border-color: var(--sage);
+        }
+
+        .password-submit {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .password-message {
+            margin-top: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .password-back {
+            display: inline-block;
+            color: var(--sage);
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        body.dark-theme .password-input {
+            background: #354237;
+            border-color: #536552;
+        }
+
+        body.dark-theme .password-input input {
+            color: white;
+        }
+
+        @media(max-width:650px) {
+            .password-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>
+                <svg viewBox="0 0 64 64" width="42" height="42"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                    <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                    <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                    <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+                </svg>
+            </span>
+            <h2>Biraz Kendine<br>Dön</h2>
+            <small>Kendine ayırdığın bir zaman</small>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Senin Alanın</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak. ♡
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="password-page">
+
+            <a href="ayarlar.html" class="password-back">
+                ← Ayarlara Geri Dön
+            </a>
+
+            <section class="password-card">
+
+                <h2>Şifreni Değiştir</h2>
+                <p>Hesap güvenliğin için yeni şifreni belirleyebilirsin.</p>
+
+                <form id="passwordForm">
+
+                    <div class="password-field">
+                        <label>Mevcut Şifre</label>
+                        <div class="password-input">
+                            <input type="password" id="currentPassword" required>
+                            <button type="button" class="togglePassword">Göster</button>
+                        </div>
+                    </div>
+
+                    <div class="password-field">
+                        <label>Yeni Şifre</label>
+                        <div class="password-input">
+                            <input type="password" id="newPassword" required minlength="6">
+                            <button type="button" class="togglePassword">Göster</button>
+                        </div>
+                    </div>
+
+                    <div class="password-field">
+                        <label>Yeni Şifreyi Tekrarla</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" required>
+                            <button type="button" class="togglePassword">Göster</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="password-submit">
+                        Şifreyi Güncelle
+                    </button>
+
+                    <p id="passwordMessage" class="password-message"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+const form = document.getElementById("passwordForm");
+const currentPassword = document.getElementById("currentPassword");
+const newPassword = document.getElementById("newPassword");
+const confirmPassword = document.getElementById("confirmPassword");
+const message = document.getElementById("passwordMessage");
+
+// Şifreleri göster / gizle
+document.querySelectorAll(".togglePassword").forEach(button => {
+    button.addEventListener("click", () => {
+        const input = button.previousElementSibling;
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "Gizle";
+        } else {
+            input.type = "password";
+            button.textContent = "Göster";
+        }
+    });
+});
+
+// Şifre güncelleme
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const savedPassword = localStorage.getItem("userPassword");
+
+    if (!savedPassword) {
+        message.style.color = "#A36F5C";
+        message.textContent = "Henüz kayıtlı bir şifre bulunamadı.";
+        return;
+    }
+
+    if (currentPassword.value !== savedPassword) {
+        message.style.color = "#A36F5C";
+        message.textContent = "Mevcut şifren doğru değil.";
+        return;
+    }
+
+    if (newPassword.value.length < 6) {
+        message.style.color = "#A36F5C";
+        message.textContent = "Yeni şifren en az 6 karakter olmalı.";
+        return;
+    }
+
+    if (newPassword.value !== confirmPassword.value) {
+        message.style.color = "#A36F5C";
+        message.textContent = "Yeni şifreler birbiriyle eşleşmiyor.";
+        return;
+    }
+
+    if (currentPassword.value === newPassword.value) {
+        message.style.color = "#A36F5C";
+        message.textContent = "Yeni şifren mevcut şifrenle aynı olamaz.";
+        return;
+    }
+
+    localStorage.setItem("userPassword", newPassword.value);
+
+    message.style.color = "var(--sage)";
+    message.textContent = "Şifren başarıyla güncellendi.";
+
+    form.reset();
+
+    document.querySelectorAll(".togglePassword").forEach(button => {
+        button.textContent = "Göster";
+    });
+});
+
+</script>
+
+<script src="theme.js"></script>
+
+</body>
+</html>

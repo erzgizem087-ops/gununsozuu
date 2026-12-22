@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+<div class="logo">
+    <span>
+        <svg viewBox="0 0 64 64" width="42" height="42"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+            <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+            <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+            <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+
+        </svg>
+    </span>
+<h2>Biraz Kendine<br>Dön</h2>
+    <small>Kendine ayırdığın bir zaman</small>
+</div>
+
+        <nav>
+            <a href="index.html" class="active">⌂ Ana Sayfa</a>
+<a href="kendime-zaman.html">☘ Senin Alanın</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak. ♡
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+
+<header class="topbar">
+    <div>
+        <p class="date" id="todayDate"></p>
+        <h1>Bugün Kendine Dön</h1>
+        <p>Kendin için küçük bir mola vermeye ne dersin?</p>
+    </div>
+    <a href="ayarlar.html" class="profile-link" title="Ayarlar">
+        ⚙
+    </a>
+</header>
+
+<section class="hero" id="reminderHero">
+    <div class="hero-text">
+        <span class="small-title" id="reminderTitle">
+            KENDİNE BİR HATIRLATMA
+        </span>
+
+        <h2 id="reminderQuote">
+            En güzel yolculuk,<br>
+            kendine yaptığın yolculuktur.
+        </h2>
+
+        <p id="reminderDescription">
+            Bugün kendine zaman ayırmayı unutma.
+        </p>
+<button id="favoriteQuoteButton" class="favorite-heart" type="button" aria-label="Favorilere ekle">
+    ♡
+</button>
+    </div>
+</section>
+
+        <section class="jar-area">
+            <div class="section-heading">
+                <span>GÜNÜN SÜRPRİZİ</span>
+                <h2>Fanustan bir not seç.</h2>
+                <p>Belki de bugün duyman gereken şey içindedir.</p>
+            </div>
+
+<div class="jar" id="jar">
+
+    <img
+        src="images/fanus-govde.png"
+        class="jar-body"
+        alt="Cam fanus"
+    >
+
+    <img
+        src="images/kapak.png"
+        class="jar-lid"
+        id="jarLid"
+        alt=""
+    >
+
+</div>
+
+            <button id="openPaper">Bir kâğıt seç ♡</button>
+
+            <div id="quoteBox" class="quote-box" hidden></div>
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="info-card">
+                <span>BUGÜNÜN KÜÇÜK GÖREVİ</span>
+                <h3 id="taskText">Bugün kendine güzel bir zaman ayır.</h3>
+                <a href="gunluk-gorevler.html" class="text-link">
+                    Görevlerime git →
+                </a>
+            </div>
+
+  <div class="info-card">
+    <span>SENİN ALANIN</span>
+    <h3>Kendin için küçük bir şey yap.</h3>
+    <a href="kendime-zaman.html" class="text-link">
+        Alanını keşfet →
+    </a>
+</div>
+
+        </section>
+
+        <footer>
+            Biraz Kendine Dön. ♡
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
+

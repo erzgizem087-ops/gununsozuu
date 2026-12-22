@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlük Görevler | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>
+                <svg viewBox="0 0 64 64" width="42" height="42"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                    <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                    <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                    <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+                </svg>
+            </span>
+            <h2>Biraz Kendine<br>Dön</h2>
+            <small>Kendine ayırdığın bir zaman</small>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Kendime Zaman</a>
+            <a href="gunluk-gorevler.html" class="active">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">Kendine iyi bak. ♡</div>
+    </aside>
+
+    <main class="main-content">
+        <a href="ayarlar.html" class="profile-link" title="Ayarlar">
+    ⚙
+</a>
+<header class="topbar">
+    <p class="date" id="taskDate"></p>
+</header>
+<p class="task-subtitle">
+    Bugün kendin için küçük bir adım at.
+</p>
+        <section class="hero">
+            <div class="hero-text">
+                <span class="small-title">BUGÜNÜN NİYETİ</span>
+                <h2>Kendine verdiğin küçük sözleri tut.</h2>
+                <p>Her küçük adım kendine ayırdığın değerli bir zamandır.</p>
+            </div>
+        </section>
+
+        <div class="info-card">
+
+            <span>BUGÜNÜN GÖREVİ</span>
+
+            <h2 id="dailyTask"
+                style="font-family:'Playfair Display',serif; font-weight:400; margin:20px 0;">
+                Bugün kendine güzel bir zaman ayır.
+            </h2>
+
+            <button id="completeTask" type="button">
+                Görevimi Tamamladım ♡
+            </button>
+
+            <p id="taskStatus"
+               style="margin-top:20px; color:#879B86;">
+            </p>
+
+            <div id="photoArea" hidden style="margin-top:25px;">
+
+                <h3>Bugününden bir anı sakla.</h3>
+
+                <p style="margin:15px 0;">
+                    Görevine ait bir fotoğraf ekleyebilirsin.
+                </p>
+
+                <input type="file" id="photoInput" accept="image/*">
+
+                <img id="photoPreview"
+                     alt="Eklenen fotoğraf"
+                     style="display:none; max-width:250px; max-height:250px; object-fit:cover; border-radius:15px; margin-top:20px;">
+
+                <br>
+
+                <button id="savePhoto" type="button" style="margin-top:20px;" disabled>
+                    Fotoğrafı Takvime Ekle ♡
+                </button>
+
+                <p id="photoStatus" style="margin-top:12px;"></p>
+
+            </div>
+
+        </div>
+
+        <footer>Biraz Kendine Dön. ♡</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="theme.js"></script>
+<script src="gunluk-gorevler.js"></script>
+
+</body>
+</html>

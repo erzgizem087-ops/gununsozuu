@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayarlar | Biraz Kendine Dön</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* AYARLAR SAYFASI */
+
+.settings-page {
+    max-width: 950px;
+    margin: auto;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.back-link {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* PROFİL */
+
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--light-sage);
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.profile-photo-wrapper {
+    position: relative;
+    width: 85px;
+    height: 115px;
+    flex-shrink: 0;
+}
+
+.profile-photo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 30px;
+    color: var(--sage);
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-edit {
+    position: absolute;
+    right: -3px;
+    bottom: 27px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: white;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+.photo-edit:hover {
+    background: var(--dark);
+}
+
+.photo-edit:hover {
+    background: var(--dark);
+}
+
+.remove-photo {
+    position: absolute;
+    top: 91px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 0;
+    font-size: 10px;
+    background: transparent;
+    color: #A36F5C;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.remove-photo:hover {
+    color: #754B3D;
+    text-decoration: underline;
+}
+
+.profile-info h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* KARTLAR */
+
+.settings-card {
+    background: var(--white);
+    padding: 28px 30px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(53,72,59,0.04);
+}
+
+.settings-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #EEF0EA;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item strong {
+    font-size: 13px;
+}
+
+.setting-item p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* PROFİL FORMU */
+
+.profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.profile-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E3E8DF;
+    border-radius: 10px;
+    background: #FAFAF7;
+    color: var(--dark);
+    font-family: inherit;
+    outline: none;
+}
+
+.profile-form input:focus {
+    border-color: var(--sage);
+}
+
+.profile-form input:disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+
+.profile-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.profile-action button {
+    min-width: 125px;
+}
+
+.settings-select {
+    padding: 11px 15px;
+    border: 1px solid #E3E8DF;
+    border-radius: 10px;
+    background: #FAFAF7;
+    color: var(--dark);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.settings-checkbox {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--sage);
+    cursor: pointer;
+}
+
+.logout-button {
+    background: #F5EAE5;
+    color: #A36F5C;
+}
+
+.logout-button:hover {
+    background: #EBD8D0;
+    color: #754B3D;
+}
+
+.settings-message {
+    color: var(--sage);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* KOYU TEMA */
+
+body.dark-theme {
+    --cream: #202820;
+    --white: #2D382F;
+    --light-sage: #39483B;
+    --dark: #E7EDE4;
+    --muted: #B0BBAF;
+    --sage: #A8BCA5;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+body.dark-theme .sidebar {
+    background: #29342B;
+}
+
+body.dark-theme .sidebar nav a {
+    color: #D0D9CE;
+}
+
+body.dark-theme .sidebar nav a:hover,
+body.dark-theme .sidebar nav a.active {
+    background: #405044;
+    color: white;
+}
+
+body.dark-theme .settings-card {
+    background: var(--white);
+}
+
+body.dark-theme .profile-area {
+    background: #39483B;
+}
+
+body.dark-theme .profile-photo {
+    background: #FFFFFF;
+}
+
+body.dark-theme .profile-form input,
+body.dark-theme .settings-select {
+    background: #354237;
+    color: white;
+    border-color: #536552;
+}
+
+body.dark-theme .setting-item {
+    border-color: #465447;
+}
+
+body.dark-theme .logout-button {
+    background: #59443D;
+    color: #F0C6B5;
+}
+
+body.dark-theme .settings-message {
+    color: #B9D0B3;
+}
+
+/* MOBİL */
+
+@media(max-width: 650px) {
+    .settings-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .setting-item {
+        align-items: flex-start;
+    }
+
+    .settings-card {
+        padding: 22px;
+    }
+
+    .profile-action {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+
+<div class="logo">
+    <span>
+        <svg viewBox="0 0 64 64" width="42" height="42"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+            <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+            <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+            <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+        </svg>
+    </span>
+    <h2>Biraz Kendine<br>Dön</h2>
+    <small>Kendine ayırdığın bir zaman</small>
+</div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Senin Alanın</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak. ♡
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="settings-page">
+
+            <header class="settings-header">
+                <div>
+                    <p class="date">KİŞİSEL ALANIN</p>
+                    <h1>Ayarlar</h1>
+                    <p>Hesabını ve tercihlerini düzenle.</p>
+                </div>
+
+                <a href="index.html" class="back-link">
+                    ← Ana Sayfa
+                </a>
+            </header>
+
+            <!-- PROFİL ALANI -->
+
+            <section class="profile-area">
+
+                <div class="profile-photo-wrapper">
+
+                    <div class="profile-photo" id="profilePreview"></div>
+
+<button type="button" class="photo-edit" id="photoAction">
+    +
+</button>
+
+                    <input
+                        type="file"
+                        id="profileUpload"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="profileName">Merhaba!</h2>
+                    <p>Biraz kendine zaman ayır.</p>
+                </div>
+
+            </section>
+
+            <!-- PROFİL BİLGİLERİ -->
+
+            <section class="settings-card">
+
+                <h3>Profil Bilgileri</h3>
+
+                <div class="profile-form">
+
+                    <div>
+                        <label for="nameInput">Ad Soyad</label>
+                        <input type="text" id="nameInput"
+                        placeholder="Adını ve soyadını yaz" disabled>
+                    </div>
+
+                    <div>
+                        <label for="emailInput">E-posta Adresi</label>
+                        <input type="email" id="emailInput"
+                        placeholder="E-posta adresini yaz" disabled>
+                    </div>
+
+                </div>
+
+                <div class="profile-action">
+                    <button type="button" id="editProfile">
+                        Düzenle
+                    </button>
+                </div>
+
+                <p class="settings-message" id="profileMessage"></p>
+
+            </section>
+
+            <!-- GÖRÜNÜM -->
+
+            <section class="settings-card">
+
+                <h3>Görünüm</h3>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Tema Seçimi</strong>
+                        <p>Uygulamanın görünümünü değiştirebilirsin.</p>
+                    </div>
+
+                    <select class="settings-select" id="themeSelect">
+                        <option value="light">Açık Tema</option>
+                        <option value="dark">Koyu Tema</option>
+                    </select>
+                </div>
+
+            </section>
+
+            <!-- HATIRLATMALAR -->
+
+            <section class="settings-card">
+
+                <h3>Hatırlatmalar</h3>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Günlük Hatırlatma</strong>
+                        <p>Kendine zaman ayırmayı hatırlamak ister misin?</p>
+                    </div>
+
+                    <input type="checkbox"
+                    class="settings-checkbox" id="reminder">
+                </div>
+
+            </section>
+
+            <!-- GİZLİLİK -->
+
+            <section class="settings-card">
+
+                <h3>Gizlilik ve Güvenlik</h3>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Şifre Değiştir</strong>
+                        <p>Hesap şifreni güncelle.</p>
+                    </div>
+
+                    <a href="sifre-degistir.html" class="back-link">
+                        Düzenle →
+                    </a>
+                </div>
+
+            </section>
+
+            <button id="saveSettings">
+                Değişiklikleri Kaydet
+            </button>
+
+            <p class="settings-message" id="settingsMessage"></p>
+
+            <!-- HESAP -->
+
+            <section class="settings-card" style="margin-top:30px;">
+
+                <h3>Hesap</h3>
+
+                <div class="setting-item">
+                    <div>
+                        <strong>Oturumu Kapat</strong>
+                        <p>Hesabından çıkış yap.</p>
+                    </div>
+
+                    <button class="logout-button" id="logoutButton">
+                        Çıkış Yap
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+/* PROFİL BİLGİLERİ */
+
+const nameInput = document.getElementById("nameInput");
+const emailInput = document.getElementById("emailInput");
+const profileName = document.getElementById("profileName");
+const editProfile = document.getElementById("editProfile");
+const profileMessage = document.getElementById("profileMessage");
+
+nameInput.value = localStorage.getItem("profileName") || "";
+emailInput.value = localStorage.getItem("profileEmail") || "";
+
+if (nameInput.value) {
+    profileName.textContent = "Merhaba, " + nameInput.value;
+}
+
+/* DÜZENLE VE KAYDET */
+
+let editingProfile = false;
+
+editProfile.addEventListener("click", () => {
+
+    if (!editingProfile) {
+
+        editingProfile = true;
+
+        nameInput.disabled = false;
+        emailInput.disabled = false;
+
+        editProfile.textContent = "Kaydet";
+        profileMessage.textContent = "";
+
+        nameInput.focus();
+
+    } else {
+
+        localStorage.setItem("profileName", nameInput.value);
+        localStorage.setItem("profileEmail", emailInput.value);
+
+        profileName.textContent = nameInput.value
+            ? "Merhaba, " + nameInput.value
+            : "Merhaba!";
+
+        nameInput.disabled = true;
+        emailInput.disabled = true;
+
+        editingProfile = false;
+
+        editProfile.textContent = "Düzenle";
+
+        profileMessage.textContent = "Profil bilgilerin kaydedildi.";
+
+    }
+
+});
+
+/* PROFİL FOTOĞRAFI */
+
+const profileUpload = document.getElementById("profileUpload");
+const profilePreview = document.getElementById("profilePreview");
+const photoAction = document.getElementById("photoAction");
+
+function showProfilePhoto(photo) {
+
+    if (photo) {
+        profilePreview.innerHTML =
+            `<img src="${photo}" alt="Profil fotoğrafı">`;
+
+        photoAction.textContent = "♲";
+        photoAction.title = "Fotoğrafı kaldır";
+
+    } else {
+
+        profilePreview.innerHTML = "";
+
+        photoAction.textContent = "+";
+        photoAction.title = "Fotoğraf ekle";
+    }
+}
+
+showProfilePhoto(localStorage.getItem("profilePhoto"));
+
+photoAction.addEventListener("click", () => {
+
+    const savedPhoto = localStorage.getItem("profilePhoto");
+
+    if (savedPhoto) {
+
+        localStorage.removeItem("profilePhoto");
+        profileUpload.value = "";
+        showProfilePhoto("");
+
+    } else {
+
+        profileUpload.click();
+
+    }
+
+});
+
+profileUpload.addEventListener("change", () => {
+
+    const file = profileUpload.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Lütfen bir görsel dosyası seç.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+        const photo = reader.result;
+
+        try {
+            localStorage.setItem("profilePhoto", photo);
+            showProfilePhoto(photo);
+        } catch (error) {
+            alert("Fotoğraf kaydedilemedi. Daha küçük bir görsel deneyebilirsin.");
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+/* TEMA */
+
+const themeSelect = document.getElementById("themeSelect");
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle(
+        "dark-theme",
+        theme === "dark"
+    );
+
+    themeSelect.value = theme;
+    localStorage.setItem("theme", theme);
+
+}
+
+const savedTheme = localStorage.getItem("theme") || "light";
+
+applyTheme(savedTheme);
+
+themeSelect.addEventListener("change", () => {
+    applyTheme(themeSelect.value);
+});
+
+/* HATIRLATMA */
+
+const reminder = document.getElementById("reminder");
+
+reminder.checked = localStorage.getItem("reminder") === "true";
+
+/* AYARLARI KAYDET */
+
+document.getElementById("saveSettings").addEventListener("click", () => {
+
+    localStorage.setItem("theme", themeSelect.value);
+    localStorage.setItem("reminder", reminder.checked);
+
+    applyTheme(themeSelect.value);
+
+    document.getElementById("settingsMessage").textContent =
+        "Ayarların kaydedildi.";
+
+});
+
+/* OTURUMU KAPAT */
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+
+    const confirmLogout = confirm(
+        "Oturumu kapatmak istediğine emin misin?"
+    );
+
+    if (confirmLogout) {
+        window.location.href = "giris.html";
+    }
+
+});
+
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

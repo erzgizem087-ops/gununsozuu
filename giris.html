@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="login-brand">
+
+        <div class="login-logo">
+            <svg viewBox="0 0 64 64" width="65" height="65"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+            </svg>
+        </div>
+
+        <h1>Biraz Kendine<br>Dön</h1>
+
+        <p>Kendine ayırdığın bir zaman</p>
+
+        <div class="brand-message">
+            <h2>Kendine dönmek<br>için güzel bir gün</h2>
+            <p>Küçük adımlarla kendine yaklaş</p>
+        </div>
+
+    </div>
+
+    <div class="login-form-area">
+
+        <div class="login-form">
+
+            <span class="form-label">HOŞ GELDİN</span>
+
+            <h2>Yeniden Merhaba</h2>
+
+            <p class="form-description">
+                Kendine ayırdığın alana kaldığın yerden devam et.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">E-posta adresi</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="E-posta adresin"
+                    required
+                >
+
+                <label for="password">Şifre</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Şifren"
+                    required
+                >
+<button type="submit" class="login-button">
+    Giriş Yap
+</button>
+
+<button type="button" class="login-button visit-button"
+        onclick="window.location.href='index.html'">
+    Ziyaret Et
+</button>
+
+            </form>
+
+<div class="register-text">
+    Henüz hesabın yok mu?
+    <a href="kayit.html">Kayıt Ol</a>
+</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const savedEmail = localStorage.getItem("userEmail");
+    const savedPassword = localStorage.getItem("userPassword");
+
+    if (!savedEmail || !savedPassword) {
+        alert("Henüz kayıtlı bir hesap bulunamadı. Önce kayıt olmalısın.");
+        return;
+    }
+
+    if (email !== savedEmail) {
+        alert("E-posta adresi hatalı.");
+        return;
+    }
+
+    if (password !== savedPassword) {
+        alert("Şifre hatalı. Tekrar dene.");
+        return;
+    }
+
+    alert("Giriş başarılı. Hoş geldin!");
+
+    window.location.href = "index.html";
+});
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

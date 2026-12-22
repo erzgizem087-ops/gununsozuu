@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlüğüm | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SOL MENÜ -->
+    <aside class="sidebar">
+
+  
+<div class="logo">
+    <span>
+        <svg viewBox="0 0 64 64" width="42" height="42"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+            <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+            <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+            <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+        </svg>
+    </span>
+    <h2>Biraz Kendine<br>Dön</h2>
+    <small>Kendine ayırdığın bir zaman</small>
+</div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">♡ Kendime Zaman</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html" class="active">✎ Günlüğüm</a>
+            <a href="favorilerim.html">♡ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak.
+        </div>
+
+    </aside>
+
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content diary-page">
+
+        <a href="ayarlar.html" class="profile-link" aria-label="Ayarlar">
+            ⚙
+        </a>
+<div class="page-heading">
+    <h1>Günlüğüm</h1>
+</div>
+
+
+        <!-- GÜNLÜK OLUŞTURMA -->
+        <section class="diary-create-card">
+
+            <div class="diary-card-heading">
+                <span>BUGÜNÜN SAYFASI</span>
+                <h2 id="diaryFormHeading">İçinden geçenleri yaz.</h2>
+                <p>Burası tamamen sana ait. Kendini özgürce ifade edebilirsin.</p>
+            </div>
+
+            <form id="diaryForm">
+
+                <div class="diary-field">
+                    <label for="diaryDate">Tarih</label>
+                    <input type="date" id="diaryDate" required>
+                </div>
+
+                <div class="diary-field">
+                    <label for="diaryTitle">Bugünün başlığı</label>
+                    <input
+                        type="text"
+                        id="diaryTitle"
+                        placeholder="Bugün nasıl bir gündü?"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="diary-field">
+                    <label for="diaryText">Günlük notun</label>
+                    <textarea
+                        id="diaryText"
+                        rows="10"
+                        placeholder="Aklından geçenleri, hissettiklerini veya hatırlamak istediğin güzel bir anı buraya yazabilirsin..."
+                        required></textarea>
+                </div>
+
+
+                <!-- FOTOĞRAF -->
+                <div class="diary-photo-section">
+
+                    <div class="diary-photo-heading">
+                        <span>✧</span>
+                        <div>
+                            <h3>Bu güne ait bir fotoğraf</h3>
+                            <p>İstersen yazına küçük bir anı da ekleyebilirsin.</p>
+                        </div>
+                    </div>
+
+                    <label for="diaryPhoto" class="diary-upload-button">
+                        <span>＋</span>
+                        Fotoğraf Ekle
+                    </label>
+
+                    <input
+                        type="file"
+                        id="diaryPhoto"
+                        accept="image/*"
+                        hidden>
+
+                    <div id="diaryPhotoPreview" class="diary-photo-preview"></div>
+
+                </div>
+
+
+                <div class="diary-form-actions">
+
+                    <button type="submit" id="saveDiary" class="diary-save-button">
+                        Günlüğüme Kaydet
+                    </button>
+
+                    <button type="button" id="cancelEdit"
+                            class="diary-cancel-button" hidden>
+                        Vazgeç
+                    </button>
+
+                </div>
+
+                <p id="diaryStatus" class="diary-status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ESKİ GÜNLÜKLER -->
+        <section class="diary-archive">
+
+            <div class="diary-archive-heading">
+                <div>
+                    <span>GEÇMİŞTEN KALANLAR</span>
+                    <h2>Eski günlüklerim</h2>
+                    <p>Biriktirdiğin anılara yeniden göz at.</p>
+                </div>
+            </div>
+
+            <div id="diaryEntries" class="diary-entries">
+
+                <div class="diary-empty-state">
+                    <span>✿</span>
+                    <h3>Henüz burada bir anın yok.</h3>
+                    <p>İlk günlük yazını oluşturarak başlayabilirsin.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>Biraz Kendine Dön.</footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+<script src="theme.js"></script>
+<script src="gunlugum.js"></script>
+
+</body>
+</html>

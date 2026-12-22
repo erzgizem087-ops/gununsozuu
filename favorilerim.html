@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorilerim | Biraz Kendine Dön</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .favorites-page {
+            padding: 40px;
+            color: #35483B;
+        }
+
+        .favorites-header {
+            margin-bottom: 35px;
+        }
+
+        .favorites-header h1 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .favorites-header p {
+            color: #879B86;
+            font-size: 15px;
+        }
+
+        .favorites-count {
+            margin-bottom: 25px;
+            color: #879B86;
+            font-size: 14px;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .favorite-card {
+            background: #fffefa;
+            border: 1px solid #e8e9df;
+            border-radius: 18px;
+            padding: 25px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 5px 18px rgba(53,72,59,0.04);
+        }
+
+        .favorite-card .quote-icon {
+            font-size: 30px;
+            color: #B3B99B;
+            margin-bottom: 12px;
+        }
+
+        .favorite-card p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #35483B;
+        }
+
+        .favorite-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .remove-favorite {
+            background: #F1EDE3;
+            color: #657965;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .remove-favorite:hover {
+            background: #E5EBE1;
+        }
+
+        .empty-favorites {
+            background: #F1EDE3;
+            border-radius: 20px;
+            padding: 55px 20px;
+            text-align: center;
+            color: #657965;
+        }
+
+        .empty-favorites .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-favorites h3 {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .empty-favorites p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .home-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #879B86;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .favorites-page {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SOL MENÜ -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>
+                <svg viewBox="0 0 64 64" width="42" height="42"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                    <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                    <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                    <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+                </svg>
+            </span>
+
+            <h2>Biraz Kendine<br>Dön</h2>
+            <small>Kendine ayırdığın bir zaman</small>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Senin Alanın</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html" class="active">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak. ♡
+        </div>
+
+    </aside>
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content">
+        <a href="ayarlar.html" class="profile-link" title="Ayarlar">
+    ⚙
+</a>
+
+        <div class="favorites-page">
+
+            <div class="favorites-header">
+ <h1>Favorilerim</h1>
+                <p>Kendine iyi gelen sözleri burada biriktir.</p>
+            </div>
+
+            <div class="favorites-count" id="favoriteCount">
+                Favorilerin yükleniyor...
+            </div>
+
+            <div class="favorites-grid" id="favoritesGrid"></div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const favoritesGrid = document.getElementById("favoritesGrid");
+    const favoriteCount = document.getElementById("favoriteCount");
+
+    function getFavorites() {
+        return JSON.parse(localStorage.getItem("favorites")) || [];
+    }
+
+    function renderFavorites() {
+        const favorites = getFavorites();
+
+        favoriteCount.textContent =
+            favorites.length + " kayıtlı favori sözün var.";
+
+        favoritesGrid.innerHTML = "";
+
+        if (favorites.length === 0) {
+            favoritesGrid.innerHTML = `
+                <div class="empty-favorites">
+                    <div class="empty-icon">♡</div>
+                    <h3>Henüz favorin yok</h3>
+                    <p>Sana iyi gelen sözleri beğenerek burada biriktirebilirsin.</p>
+                    <a href="index.html" class="home-link">
+                        Ana Sayfaya Dön
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        favorites.forEach((quote, index) => {
+            const card = document.createElement("div");
+            card.className = "favorite-card";
+
+            const quoteText = typeof quote === "string"
+                ? quote
+                : quote.text || quote.quote || "";
+
+            const quoteIcon = document.createElement("div");
+            quoteIcon.className = "quote-icon";
+            quoteIcon.textContent = "“";
+
+            const text = document.createElement("p");
+            text.textContent = quoteText;
+
+            const actions = document.createElement("div");
+            actions.className = "favorite-actions";
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove-favorite";
+            removeButton.textContent = "♡ Favoriden çıkar";
+
+            removeButton.addEventListener("click", () => {
+                const updatedFavorites = getFavorites();
+                updatedFavorites.splice(index, 1);
+
+                localStorage.setItem(
+                    "favorites",
+                    JSON.stringify(updatedFavorites)
+                );
+
+                renderFavorites();
+            });
+
+            actions.appendChild(removeButton);
+            card.appendChild(quoteIcon);
+            card.appendChild(text);
+            card.appendChild(actions);
+
+            favoritesGrid.appendChild(card);
+        });
+    }
+
+    renderFavorites();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

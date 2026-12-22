@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruh Hâlim | Biraz Kendine Dön</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+    #moodNote {
+    margin-top: 14px;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream, #F8F6F0);
+    color: var(--dark, #35483B);
+    font-family: 'Nunito Sans', Arial, sans-serif;
+}
+
+.mood-page {
+    width: 100%;
+    max-width: 1100px;
+    padding: 40px;
+    margin: auto;
+}
+
+.mood-header {
+    margin-bottom: 35px;
+}
+
+.mood-header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.mood-header p {
+    color: var(--muted, #879B86);
+    line-height: 1.6;
+}
+
+.mood-box {
+    background: var(--card-bg, #fffefa);
+    border: 1px solid var(--border-color, #e8e9df);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.mood-box h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.mood-option {
+    border: 1px solid var(--light-sage, #E5EBE1);
+    background: var(--cream, #F8F6F0);
+    border-radius: 15px;
+    padding: 20px 10px;
+    cursor: pointer;
+    text-align: center;
+    color: var(--dark, #35483B);
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.mood-option:hover {
+    background: var(--light-sage, #E5EBE1);
+    transform: translateY(-3px);
+}
+
+.mood-option.active {
+    background: var(--light-sage, #E5EBE1);
+    border: 2px solid var(--sage, #879B86);
+}
+
+.mood-option span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#moodNote {
+    width: 100%;
+    min-height: 110px;
+    border: 1px solid var(--light-sage, #E5EBE1);
+    background: var(--cream, #F8F6F0);
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    color: var(--dark, #35483B);
+}
+
+#moodNote:focus {
+    border-color: var(--sage, #879B86);
+}
+
+.save-mood {
+    background: var(--sage, #879B86);
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.save-mood:hover {
+    background: #657965;
+}
+
+.message {
+    color: var(--sage, #657965);
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.history-title {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.history-item {
+    background: #DCE8D8 !important;
+    border: 1px solid #C4D5C2;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    color: #263B2E;
+}
+
+.history-emoji {
+    font-size: 30px;
+}
+
+.history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-item p {
+    margin: 8px 0 0;
+    color: var(--muted, #879B86);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.history-date {
+    font-size: 13px;
+    color: var(--muted, #A0A995);
+    margin-top: 5px;
+}
+
+.delete-mood {
+    margin-top: 15px;
+    padding: 8px 17px;
+    border: 1px solid #D9CFC3;
+    border-radius: 20px;
+    background: transparent;
+    color: #9B7767;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.delete-mood:hover {
+    background: #F1E8E1;
+    border-color: #B28D70;
+}
+
+.empty-history {
+    color: var(--muted, #879B86);
+    background: var(--light-sage, #F1EDE3);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+/* RUH HÂLİ SAYFASI - AÇIK YEŞİL PANELLER */
+
+.mood-box {
+    background: #DCE8D8 !important;
+    border: 1px solid #C4D5C2 !important;
+}
+
+.history-item {
+    background: #DCE8D8 !important;
+    border: 1px solid #C4D5C2 !important;
+}
+
+.empty-history {
+    background: #DCE8D8 !important;
+    border: 1px solid #C4D5C2 !important;
+    color: #35483B !important;
+}
+.mood-box h2 {
+    color: #263B2E !important;
+} 
+@media(max-width:600px) {
+    .mood-page {
+        padding: 20px;
+    }
+
+    .mood-box {
+        padding: 20px;
+    }
+
+    .mood-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>
+                <svg viewBox="0 0 64 64" width="42" height="42"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+                    <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+                    <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+                    <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+                </svg>
+            </span>
+
+            <h2>Biraz Kendine<br>Dön</h2>
+            <small>Kendine ayırdığın bir zaman</small>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Senin Alanın</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html" class="active">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Kendine iyi bak. ♡
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <a href="ayarlar.html" class="profile-link" title="Ayarlar">
+    ⚙
+</a>
+
+        <div class="mood-page">
+
+            <header class="mood-header">
+                <h1>Ruh Hâlim </h1>
+                <p>Kendini dinlemek için küçük bir mola ver. Bugün nasıl hissediyorsun?</p>
+            </header>
+
+            <section class="mood-box">
+
+                <h2>Bugün kendini nasıl hissediyorsun?</h2>
+
+                <div class="mood-options" id="moodOptions">
+
+                    <button class="mood-option" data-mood="Mutlu" data-emoji="😊">
+                        <span>😊</span>Mutlu
+                    </button>
+
+                    <button class="mood-option" data-mood="Huzurlu" data-emoji="🌿">
+                        <span>🌿</span>Huzurlu
+                    </button>
+
+                    <button class="mood-option" data-mood="Heyecanlı" data-emoji="✨">
+                        <span>✨</span>Heyecanlı
+                    </button>
+
+                    <button class="mood-option" data-mood="Yorgun" data-emoji="😴">
+                        <span>😴</span>Yorgun
+                    </button>
+
+                    <button class="mood-option" data-mood="Kararsız" data-emoji="🤔">
+                        <span>🤔</span>Kararsız
+                    </button>
+
+                    <button class="mood-option" data-mood="Üzgün" data-emoji="🌧️">
+                        <span>🌧️</span>Üzgün
+                    </button>
+
+                    <button class="mood-option" data-mood="Sakin" data-emoji="🍃">
+                        <span>🍃</span>Sakin
+                    </button>
+
+                </div>
+
+                <h2>İçinden geçenleri yazmak ister misin?</h2>
+
+                <textarea
+                    id="moodNote"
+                    placeholder="Bugün neler hissediyorsun? Kendine birkaç cümle ayır..."></textarea>
+
+                <br>
+
+                <button class="save-mood" onclick="saveMood()">
+                    Ruh Hâlimi Kaydet
+                </button>
+
+                <div class="message" id="message"></div>
+
+            </section>
+
+            <section>
+                <h2 class="history-title">Ruh Hâli Günlüğüm</h2>
+                <div id="moodHistory"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+let selectedMood = null;
+let selectedEmoji = null;
+
+const moodOptions = document.querySelectorAll(".mood-option");
+
+moodOptions.forEach(button => {
+    button.addEventListener("click", () => {
+
+        moodOptions.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedMood = button.dataset.mood;
+        selectedEmoji = button.dataset.emoji;
+
+    });
+});
+
+function getMoodHistory() {
+    return JSON.parse(localStorage.getItem("moodHistory")) || [];
+}
+
+function saveMood() {
+
+    if (!selectedMood) {
+        document.getElementById("message").textContent =
+            "Lütfen önce ruh hâlini seç. 🌿";
+        return;
+    }
+
+    const note = document.getElementById("moodNote").value;
+
+    const history = getMoodHistory();
+
+    history.unshift({
+        mood: selectedMood,
+        emoji: selectedEmoji,
+        note: note,
+        date: new Date().toLocaleDateString("tr-TR")
+    });
+
+    localStorage.setItem("moodHistory", JSON.stringify(history));
+
+    document.getElementById("message").textContent =
+        "Ruh hâlin başarıyla kaydedildi. Kendine iyi bak. 🌿";
+
+    document.getElementById("moodNote").value = "";
+
+    selectedMood = null;
+    selectedEmoji = null;
+
+    moodOptions.forEach(item => {
+        item.classList.remove("active");
+    });
+
+    renderHistory();
+}
+
+function deleteMood(index) {
+
+    const history = getMoodHistory();
+
+    history.splice(index, 1);
+
+    localStorage.setItem("moodHistory", JSON.stringify(history));
+
+    renderHistory();
+}
+
+function renderHistory() {
+
+    const history = getMoodHistory();
+    const container = document.getElementById("moodHistory");
+
+    container.innerHTML = "";
+
+    if (history.length === 0) {
+
+        container.innerHTML =
+            '<div class="empty-history">Henüz bir ruh hâli kaydın bulunmuyor. İlk kaydını oluşturabilirsin. 🌿</div>';
+
+        return;
+    }
+
+    history.forEach((item, index) => {
+
+        const card = document.createElement("div");
+        card.className = "history-item";
+
+        const emoji = document.createElement("div");
+        emoji.className = "history-emoji";
+        emoji.textContent = item.emoji;
+
+        const content = document.createElement("div");
+        content.className = "history-content";
+
+        const title = document.createElement("strong");
+        title.textContent = item.mood;
+
+        const date = document.createElement("div");
+        date.className = "history-date";
+        date.textContent = item.date;
+
+        const note = document.createElement("p");
+        note.textContent = item.note || "Bugün için not eklenmedi.";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-mood";
+        deleteButton.textContent = "Kaydı Sil";
+        deleteButton.type = "button";
+
+        deleteButton.addEventListener("click", () => {
+            deleteMood(index);
+        });
+
+        content.append(title, date, note, deleteButton);
+        card.append(emoji, content);
+
+        container.appendChild(card);
+
+    });
+}
+
+renderHistory();
+</script>
+
+<script src="theme.js"></script>
+
+</body>
+</html>

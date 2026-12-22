@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takvimim | Biraz Kendine Dön</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+<span>
+    <svg viewBox="0 0 64 64" width="42" height="42"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M32 32 C24 27 18 22 20 14 C22 6 31 8 32 16 C33 8 42 6 44 14 C46 22 40 27 32 32Z"/>
+        <path d="M32 32 C37 24 42 18 50 20 C58 22 56 31 48 32 C56 33 58 42 50 44 C42 46 37 40 32 32Z"/>
+        <path d="M32 32 C40 37 46 42 44 50 C42 58 33 56 32 48 C31 56 22 58 20 50 C18 42 24 37 32 32Z"/>
+        <path d="M32 32 C27 40 22 46 14 44 C6 42 8 33 16 32 C8 31 6 22 14 20 C22 18 27 24 32 32Z"/>
+    </svg>
+</span>
+<h2>Biraz Kendine<br>Dön</h2>
+            <small>Kendine ayırdığın bir zaman</small>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Ana Sayfa</a>
+            <a href="kendime-zaman.html">☘ Kendime Zaman</a>
+            <a href="gunluk-gorevler.html">✧ Günlük Görevler</a>
+            <a href="takvimim.html" class="active">▦ Takvimim</a>
+            <a href="gunlugum.html">♡ Günlüğüm</a>
+            <a href="favorilerim.html">☆ Favorilerim</a>
+            <a href="ruh-halim.html">☼ Ruh Hâlim</a>
+        </nav>
+
+        <div class="sidebar-bottom">Kendine iyi bak. ♡</div>
+    </aside>
+
+    <main class="main-content">
+        <a href="ayarlar.html" class="profile-link" title="Ayarlar">
+    ⚙
+</a>
+<header class="topbar calendar-topbar">
+    <p class="date">KENDİNE AYIRDIĞIN ZAMANLAR</p>
+
+    <p class="calendar-subtitle">
+        Küçük adımlarını ve güzel anlarını burada biriktir.
+    </p>
+</header>
+
+        <section class="hero">
+            <div class="hero-text">
+                <span class="small-title">ZAMANIN İZLERİ</span>
+                <h2>Kendin için ayırdığın her gün değerlidir.</h2>
+                <p>Geçmiş günlerine dön ve kendin için yaptıklarını hatırla.</p>
+            </div>
+        </section>
+
+        <section class="info-card">
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:30px;">
+                <button id="prevMonth">←</button>
+                <h2 id="monthTitle" style="font-family:'Playfair Display',serif; font-weight:400;"></h2>
+                <button id="nextMonth">→</button>
+            </div>
+
+            <div id="calendar" style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; text-align:center;">
+            </div>
+
+            <p style="margin-top:25px; color:#879B86; font-size:13px;">
+  Tamamladığın görevler takviminde işaretlenecek.
+            </p>
+
+        </section>
+
+        <section class="info-card" style="margin-top:25px;">
+            <span>SEÇİLEN GÜN</span>
+            <h2 id="selectedDate" style="font-family:'Playfair Display',serif; font-weight:400; margin:18px 0;">
+                Bir gün seç.
+            </h2>
+            <p id="selectedInfo">Takvimden bir tarih seçerek o günün durumunu görebilirsin.</p>
+        </section>
+
+        <footer>Biraz Kendine Dön. ♡</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="theme.js"></script>
+<script src="takvimim.js"></script>
+</body>
+</html>
